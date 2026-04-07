@@ -53,7 +53,7 @@ class TopicModel extends BaseModel {
 
 @Model("charsets")
 class CharsetsModel extends BaseModel {
-  charset = CharsetType.utf8mb4;
+  override charset = CharsetType.utf8mb4;
   @Field({ type: FieldType.INT, autoIncrement: true, primary: true })
   id!: number;
 

@@ -4,6 +4,15 @@ import { Defaults, FieldOptions, FieldType } from "./field.ts";
 import { Index, IndexType } from "./index.ts";
 import { CharsetType } from "./charset.ts";
 
+const metadataReflect = Reflect as unknown as {
+  defineMetadata: (
+    metadataKey: string,
+    metadataValue: unknown,
+    target: object,
+  ) => void;
+  getMetadata: (metadataKey: string, target: object) => unknown;
+};
+
 export interface QueryOptions {
   fields?: string[];
   where?: Where;
@@ -17,7 +26,7 @@ export interface QueryOptions {
 /** Model Decorator */
 export function Model<T extends BaseModel>(name: string) {
   return (target: { new (): T }) => {
-    Reflect.defineMetadata("model:name", name, target.prototype);
+    metadataReflect.defineMetadata("model:name", name, target.prototype);
   };
 }
 
@@ -37,7 +46,7 @@ export class BaseModel {
 
   /** get model name */
   get modelName(): string {
-    return Reflect.getMetadata("model:name", this);
+    return metadataReflect.getMetadata("model:name", this) as string;
   }
 
   /** get primary key */
@@ -61,7 +70,7 @@ export class BaseModel {
   /** get defined fields list */
   get modelFields(): FieldOptions[] {
     return (
-      Reflect.getMetadata("model:fields", this) || [
+      (metadataReflect.getMetadata("model:fields", this) as FieldOptions[]) || [
         {
           type: FieldType.DATE,
           default: Defaults.CURRENT_TIMESTAMP,
@@ -81,7 +90,7 @@ export class BaseModel {
 
   /** get defined index list */
   get indexes(): Index[] {
-    return Reflect.getMetadata("model:indexes", this) || [];
+    return (metadataReflect.getMetadata("model:indexes", this) as Index[]) || [];
   }
 
   /** return a new Query instance with table name */
@@ -218,9 +227,10 @@ export class BaseModel {
         data[this.primaryKey.property as keyof this],
       );
     }
+    assert(!!where, "Update requires where clause or primary key value");
     const query = this.builder()
       .update(this.convertObject(data))
-      .where(where ?? "");
+      .where(where);
 
     const result = await this.execute(query);
     return result.affectedRows;

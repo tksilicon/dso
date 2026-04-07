@@ -4,15 +4,15 @@ on: [push, pull_request]
 
 jobs:
   build:
-    runs-on: ubuntu-16.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        deno: ["v1.2.1"]
+        deno: ["v2.7.11"]
     name: Deno ${{ matrix.deno }}
 
     services:
       mysql:
-        image: mysql:8.0.21
+        image: mysql:8.0
         ports:
           - 3306:3306
         env:
@@ -31,4 +31,4 @@ jobs:
           deno fmt --check
       - name: Test
         run: |
-          deno test -c tsconfig.json --allow-net
+          deno test -c tsconfig.json --allow-net --allow-env --allow-import=deno.land,denopkg.com

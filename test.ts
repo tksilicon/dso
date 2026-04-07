@@ -3,12 +3,12 @@ import { dso } from "./mod.ts";
 import "./test/model.ts";
 
 const config = {
-  hostname: "127.0.0.1",
-  port: 3306,
+  hostname: Deno.env.get("DSO_DB_HOST") || "127.0.0.1",
+  port: Number(Deno.env.get("DSO_DB_PORT") || "3306"),
   poolSize: 3,
   debug: false,
-  username: "root",
-  password: "",
+  username: Deno.env.get("DSO_DB_USER") || "root",
+  password: Deno.env.get("DSO_DB_PASSWORD") || "",
   db: "",
 };
 

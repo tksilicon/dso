@@ -1,5 +1,13 @@
 import { BaseModel } from "./model.ts";
 
+const metadataReflect = Reflect as unknown as {
+  defineMetadata: (
+    metadataKey: string,
+    metadataValue: unknown,
+    target: object,
+  ) => void;
+};
+
 export enum IndexType {
   INDEX,
   UNIQUE,
@@ -25,6 +33,6 @@ export function Index(options: Index) {
   return (target: BaseModel, property: string) => {
     const indexes = target.indexes;
     indexes.push({ ...options, property });
-    Reflect.defineMetadata("model:indexes", indexes, target);
+    metadataReflect.defineMetadata("model:indexes", indexes, target);
   };
 }

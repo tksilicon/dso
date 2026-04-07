@@ -2,6 +2,14 @@ import { BaseModel } from "./model.ts";
 import { camel2line } from "./util.ts";
 import { CharsetType } from "./charset.ts";
 
+const metadataReflect = Reflect as unknown as {
+  defineMetadata: (
+    metadataKey: string,
+    metadataValue: unknown,
+    target: object,
+  ) => void;
+};
+
 export enum Defaults {
   CURRENT_TIMESTAMP = "CURRENT_TIMESTAMP",
   NULL = "NULL",
@@ -24,7 +32,7 @@ export function Field(options: Partial<FieldOptions> & { type: FieldType }) {
     const fields = target.modelFields;
     const name = camel2line(property);
     fields.push({ ...options, property, name });
-    Reflect.defineMetadata("model:fields", fields, target);
+    metadataReflect.defineMetadata("model:fields", fields, target);
   };
 }
 

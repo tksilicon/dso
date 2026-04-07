@@ -2,8 +2,8 @@ services:
   - mysql
 
 before_install:
-  - curl -fsSL https://deno.land/x/install/install.sh | sh
+  - curl -fsSL https://deno.land/install.sh | sh
   - export PATH="/home/travis/.deno/bin:$PATH"
 
 script:
-  - deno test --unstable --allow-net -c tsconfig.json test.ts
+  - deno test --allow-net --allow-env --allow-import=deno.land,denopkg.com -c tsconfig.json test.ts
