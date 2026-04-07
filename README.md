@@ -122,16 +122,17 @@ custom `tsconfig.json` needs to be added. Example config file can be found
 copy the contents below and create a new `tsconfig.json` file in your root
 directory.
 
+This branch is validated on Deno 2 and keeps a checked-in `deno.lock` file for
+deterministic dependency resolution.
+
 `tsconfig.json`
 
 ```json
 {
   "compilerOptions": {
-    "allowJs": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "module": "esnext",
-    "isolatedModules": false
+    "module": "esnext"
   }
 }
 ```
@@ -139,10 +140,32 @@ directory.
 To run, use:
 
 ```sh
-deno run --allow-net -c tsconfig.json main.ts
+deno run --frozen --lock=deno.lock --allow-net -c tsconfig.json main.ts
 ```
 
 where `main.ts` is your Typescript file for Deno.
+
+## Testing
+
+The integration tests expect a reachable MySQL instance. By default they use
+`127.0.0.1:3306`, but you can override the connection with environment variables
+such as `DSO_DB_HOST`, `DSO_DB_PORT`, `DSO_DB_USER`, and `DSO_DB_PASSWORD`.
+
+To run the test suite on Deno 2 with the checked-in lockfile, use:
+
+```sh
+deno test --frozen --lock=deno.lock -c tsconfig.json --allow-net --allow-env --allow-import=deno.land,denopkg.com
+```
+
+If you are running MySQL on a non-default port locally, set it inline:
+
+```sh
+DSO_DB_PORT=3307 deno test --frozen --lock=deno.lock -c tsconfig.json --allow-net --allow-env --allow-import=deno.land,denopkg.com
+```
+
+If you need to refresh the lockfile after an intentional dependency upgrade, run
+the command once without `--frozen`, review the resulting `deno.lock` change,
+then commit it alongside the dependency update.
 
 ### Top Level API
 
