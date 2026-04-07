@@ -110,6 +110,23 @@ clientTest(async function testUpdate() {
   });
 });
 
+clientTest(async function testUpdateRequiresWhereOrPrimaryKey() {
+  const id = await userModel.insert({
+    nickName: "foo",
+    password: "bar",
+    phoneNumber: "08135539125",
+  });
+
+  await assertThrowsAsync(async () => {
+    await userModel.update({
+      password: "baz",
+    });
+  });
+
+  const user = await userModel.findById(id!);
+  assertEquals(user?.password, "bar");
+});
+
 clientTest(async function testFindOneByWhere() {
   await userModel.insert({ nickName: "foo", phoneNumber: "08135539123" });
   await topicModel.insert({ title: "foo", userId: 1 });
@@ -228,7 +245,7 @@ clientTest(async function testTransactionSuccess() {
     return true;
   });
   const user = await userModel.findById(userId!);
-  const topic = await userModel.findById(topicId!);
+  const topic = await topicModel.findById(topicId!);
   assertEquals(result, true);
   assert(!!topic);
   assert(!!user);
