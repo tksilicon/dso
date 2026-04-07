@@ -5,23 +5,24 @@
 ![GitHub release](https://img.shields.io/github/release/manyuanrong/dso.svg)
 ![(Deno)](https://img.shields.io/badge/deno-1.0.0-green.svg)
 
-`dso` is a simple ORM Library based on [deno_mysql](https://github.com/manyuanrong/deno_mysql)
+`dso` is a simple ORM Library based on
+[deno_mysql](https://github.com/manyuanrong/deno_mysql)
 
 ### Example
 
 ```ts
 import {
   BaseModel,
+  CharsetType,
   Defaults,
   dso,
   Field,
   FieldType,
-  CharsetType,
   Index,
   IndexType,
   Join,
   Model,
-  Where
+  Where,
 } from "https://deno.land/x/dso@v1.0.0/mod.ts";
 
 // Define a database model
@@ -30,12 +31,12 @@ class UserModel extends BaseModel {
   // Character set for whole table. UTF-8 is default and is not necessary to define.
   charset: CharsetType.utf8;
 
-  // The ! operator is needed for primary key since it's never null 
+  // The ! operator is needed for primary key since it's never null
   @Field({
     type: FieldType.INT,
     primary: true,
     length: 11,
-    autoIncrement: true
+    autoIncrement: true,
   })
   id: number;
 
@@ -54,7 +55,7 @@ class UserModel extends BaseModel {
   email: string;
 
   // Multi column index can be defined by decorated @Index
-  @Index({ type: IndexType.UNIQUE, columns: ["username","namespace"] })
+  @Index({ type: IndexType.UNIQUE, columns: ["username", "namespace"] })
   public myUniqueIndex!: Index;
 }
 
@@ -67,16 +68,16 @@ async function main() {
     port: 3306,
     username: "root",
     password: "",
-    db: "dbname"
+    db: "dbname",
   });
 
-  /*  
+  /*
     When installing or initializing a database,
     you can use dso.sync to synchronize the database model to the database.
     Use false as the parameter if you want to sync only newly added models,
     Use true as the parameter if you want to sync the whole defined models
     to the database tables.
-    
+
     == WARNING! ==
     Using true as the parameter will reset your whole database! Use with caution.
   */
@@ -85,7 +86,7 @@ async function main() {
   // You can add records using insert method
   const insertId = await userModel.insert({
     name: "user1",
-    password: "password"
+    password: "password",
   });
 
   // You can use the Model.findById method to get a record
@@ -97,10 +98,10 @@ async function main() {
 
   // findOne + Where
   const userWhere = await userModel.findOne(Where.from({ name: "user1" }));
-  
+
   // findAll + Where
   const userAll = await userModel.findAll(Where.from({ name: "user1" }));
-  
+
   // findAll + expr like
   const userLike = await userModel.findAll(Where.expr("name like 'user%'"));
 
@@ -114,9 +115,15 @@ main();
 ```
 
 ## Running
-Since this library needs to use Typescript Decorators and other features, a custom `tsconfig.json` needs to be added. Example config file can be found [here](https://github.com/manyuanrong/dso/blob/master/tsconfig.json), or just copy the contents below and create a new `tsconfig.json` file in your root directory.  
-  
+
+Since this library needs to use Typescript Decorators and other features, a
+custom `tsconfig.json` needs to be added. Example config file can be found
+[here](https://github.com/manyuanrong/dso/blob/master/tsconfig.json), or just
+copy the contents below and create a new `tsconfig.json` file in your root
+directory.
+
 `tsconfig.json`
+
 ```json
 {
   "compilerOptions": {
@@ -128,10 +135,13 @@ Since this library needs to use Typescript Decorators and other features, a cust
   }
 }
 ```
+
 To run, use:
+
 ```sh
 deno run --allow-net -c tsconfig.json main.ts
 ```
+
 where `main.ts` is your Typescript file for Deno.
 
 ### Top Level API
@@ -146,7 +156,8 @@ dso.showQueryLog = true;
 
 #### dso.connect
 
-You need to use this method to link to the database before you can manipulate the database
+You need to use this method to link to the database before you can manipulate
+the database
 
 ```ts
 await dso.connect({
@@ -154,7 +165,7 @@ await dso.connect({
   port: 3306, // database port
   username: "root", // database username
   password: "", // database password
-  db: "dbname" // database name. (tips: The database must be created before linking)
+  db: "dbname", // database name. (tips: The database must be created before linking)
 });
 ```
 
@@ -199,7 +210,8 @@ export default const userModel = dso.define(UserModel);
 
 #### dso.sync
 
-When installing or initializing a database, you can use sync to synchronize the database model to the database.
+When installing or initializing a database, you can use sync to synchronize the
+database model to the database.
 
 ```ts
 // If set to FORCE, tables will be deleted before they are created,
@@ -212,14 +224,19 @@ await dso.sync(force);
 
 Create and start a transaction.
 
-New `Model` instances must be obtained through `getModel(Model)`. Otherwise, it will not be controlled by transactions.
+New `Model` instances must be obtained through `getModel(Model)`. Otherwise, it
+will not be controlled by transactions.
 
 ```ts
-const result = await dso.transaction<boolean>(async trans => {
+const result = await dso.transaction<boolean>(async (trans) => {
   const userModel = trans.getModel(UserModel);
   const topicModel = trans.getModel(TopicModel);
 
-  userId = await userModel.insert({ nickName: "foo", password: "bar", phoneNumber: "08135539123" });
+  userId = await userModel.insert({
+    nickName: "foo",
+    password: "bar",
+    phoneNumber: "08135539123",
+  });
   topicId = await topicModel.insert({ title: "zoo", userId });
   return true;
 });
@@ -239,30 +256,32 @@ const result = await dso.transaction<boolean>(async trans => {
 
 Field type describes the following properties of a field
 
-| key           | type                                 | default value | desc                                                                                         |
-| ------------- | ------------------------------------ | ------------- | -------------------------------------------------------------------------------------------- |
+| key           | type                                                                                                                       | default value | desc                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- |
 | type          | one of the [FieldTypes](https://github.com/manyuanrong/dso/blob/8d32e64489baaea053d09d64a378fa19b7331ecb/src/field.ts#L10) | null          | types of database fields                                                                     |
-| length        | number                               | unfixed       | field length                                                                                 |
-| primary       | boolean                              | false         | database primary key?                                                                        |
-| default       | any                                  | null          | default values for fields                                                                    |
-| autoIncrement | boolean                              | false         | identify auto-increment fields. It can only be used for INT types                            |
-| notNull       | boolean                              | false         | identity fields can not be null                                                              |
-| autoUpdate    | boolean                              | false         | updated automatically according to the current timestamp. It can only be used for DATE types
-| unique        | boolean                              | false         | database unique index?  
-| spatial       | boolean                              | false         | database spatial index?  
-| fullText      | boolean                              | false         | database fullText index?  
-| index         | boolean                              | false         | database non unique index?
-
+| length        | number                                                                                                                     | unfixed       | field length                                                                                 |
+| primary       | boolean                                                                                                                    | false         | database primary key?                                                                        |
+| default       | any                                                                                                                        | null          | default values for fields                                                                    |
+| autoIncrement | boolean                                                                                                                    | false         | identify auto-increment fields. It can only be used for INT types                            |
+| notNull       | boolean                                                                                                                    | false         | identity fields can not be null                                                              |
+| autoUpdate    | boolean                                                                                                                    | false         | updated automatically according to the current timestamp. It can only be used for DATE types |
+| unique        | boolean                                                                                                                    | false         | database unique index?                                                                       |
+| spatial       | boolean                                                                                                                    | false         | database spatial index?                                                                      |
+| fullText      | boolean                                                                                                                    | false         | database fullText index?                                                                     |
+| index         | boolean                                                                                                                    | false         | database non unique index?                                                                   |
 
 #### Index
+
 Following types of an index are available
 
-| key           | multi column                          
-| ------------- | ------------------------------------ 
-| index         | true                                 
-| unique        | true                                 
-| spatial       | false                                
-| fulltext      | true                                 
-  
+| key      | multi column |
+| -------- | ------------ |
+| index    | true         |
+| unique   | true         |
+| spatial  | false        |
+| fulltext | true         |
+
 #### Character sets
-list of valid character sets is based on https://dev.mysql.com/doc/refman/8.0/en/charset-charsets.html
+
+list of valid character sets is based on
+https://dev.mysql.com/doc/refman/8.0/en/charset-charsets.html

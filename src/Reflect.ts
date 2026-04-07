@@ -119,7 +119,6 @@ namespace Reflect {
    *
    *     // constructor
    *     Example = Reflect.decorate(decoratorsArray, Example);
-   *
    */
   export declare function decorate(
     decorators: ClassDecorator[],
@@ -159,7 +158,6 @@ namespace Reflect {
    *     Object.defineProperty(Example.prototype, "method",
    *         Reflect.decorate(decoratorsArray, Example.prototype, "method",
    *             Object.getOwnPropertyDescriptor(Example.prototype, "method")));
-   *
    */
   export declare function decorate(
     decorators: (PropertyDecorator | MethodDecorator)[],
@@ -201,7 +199,6 @@ namespace Reflect {
    *     Object.defineProperty(Example.prototype, "method",
    *         Reflect.decorate(decoratorsArray, Example.prototype, "method",
    *             Object.getOwnPropertyDescriptor(Example.prototype, "method")));
-   *
    */
   export declare function decorate(
     decorators: (PropertyDecorator | MethodDecorator)[],
@@ -248,7 +245,6 @@ namespace Reflect {
    *         @Reflect.metadata(key, value)
    *         method() { }
    *     }
-   *
    */
   export declare function metadata(
     metadataKey: any,
@@ -275,7 +271,6 @@ namespace Reflect {
    *     function MyAnnotation(options): ClassDecorator {
    *         return target => Reflect.defineMetadata("custom:annotation", options, target);
    *     }
-   *
    */
   export declare function defineMetadata(
     metadataKey: any,
@@ -316,7 +311,6 @@ namespace Reflect {
    *     function MyAnnotation(options): PropertyDecorator {
    *         return (target, key) => Reflect.defineMetadata("custom:annotation", options, target, key);
    *     }
-   *
    */
   export declare function defineMetadata(
     metadataKey: any,
@@ -337,7 +331,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.hasMetadata("custom:annotation", Example);
-   *
    */
   export declare function hasMetadata(metadataKey: any, target: any): boolean;
 
@@ -369,7 +362,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.hasMetadata("custom:annotation", Example.prototype, "method");
-   *
    */
   export declare function hasMetadata(
     metadataKey: any,
@@ -389,7 +381,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.hasOwnMetadata("custom:annotation", Example);
-   *
    */
   export declare function hasOwnMetadata(
     metadataKey: any,
@@ -424,7 +415,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.hasOwnMetadata("custom:annotation", Example.prototype, "method");
-   *
    */
   export declare function hasOwnMetadata(
     metadataKey: any,
@@ -444,7 +434,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.getMetadata("custom:annotation", Example);
-   *
    */
   export declare function getMetadata(metadataKey: any, target: any): any;
 
@@ -476,7 +465,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "method");
-   *
    */
   export declare function getMetadata(
     metadataKey: any,
@@ -496,7 +484,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.getOwnMetadata("custom:annotation", Example);
-   *
    */
   export declare function getOwnMetadata(metadataKey: any, target: any): any;
 
@@ -528,7 +515,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.getOwnMetadata("custom:annotation", Example.prototype, "method");
-   *
    */
   export declare function getOwnMetadata(
     metadataKey: any,
@@ -547,7 +533,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.getMetadataKeys(Example);
-   *
    */
   export declare function getMetadataKeys(target: any): any[];
 
@@ -578,7 +563,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.getMetadataKeys(Example.prototype, "method");
-   *
    */
   export declare function getMetadataKeys(
     target: any,
@@ -596,7 +580,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.getOwnMetadataKeys(Example);
-   *
    */
   export declare function getOwnMetadataKeys(target: any): any[];
 
@@ -627,7 +610,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.getOwnMetadataKeys(Example.prototype, "method");
-   *
    */
   export declare function getOwnMetadataKeys(
     target: any,
@@ -646,7 +628,6 @@ namespace Reflect {
    *
    *     // constructor
    *     result = Reflect.deleteMetadata("custom:annotation", Example);
-   *
    */
   export declare function deleteMetadata(
     metadataKey: any,
@@ -681,7 +662,6 @@ namespace Reflect {
    *
    *     // method (on prototype)
    *     result = Reflect.deleteMetadata("custom:annotation", Example.prototype, "method");
-   *
    */
   export declare function deleteMetadata(
     metadataKey: any,
@@ -852,7 +832,6 @@ namespace Reflect {
      *     Object.defineProperty(Example.prototype, "method",
      *         Reflect.decorate(decoratorsArray, Example.prototype, "method",
      *             Object.getOwnPropertyDescriptor(Example.prototype, "method")));
-     *
      */
     function decorate(
       decorators: (ClassDecorator | MemberDecorator)[],
@@ -931,7 +910,6 @@ namespace Reflect {
      *         @Reflect.metadata(key, value)
      *         method() { }
      *     }
-     *
      */
     function metadata(metadataKey: any, metadataValue: any) {
       function decorator(target: Function): void;
@@ -1005,7 +983,6 @@ namespace Reflect {
      *     function MyAnnotation(options): Decorator {
      *         return (target, key?) => Reflect.defineMetadata("custom:annotation", options, target, key);
      *     }
-     *
      */
     function defineMetadata(
       metadataKey: any,
@@ -1067,7 +1044,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.hasMetadata("custom:annotation", Example.prototype, "method");
-     *
      */
     function hasMetadata(
       metadataKey: any,
@@ -1123,7 +1099,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.hasOwnMetadata("custom:annotation", Example.prototype, "method");
-     *
      */
     function hasOwnMetadata(
       metadataKey: any,
@@ -1179,7 +1154,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.getMetadata("custom:annotation", Example.prototype, "method");
-     *
      */
     function getMetadata(
       metadataKey: any,
@@ -1235,7 +1209,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.getOwnMetadata("custom:annotation", Example.prototype, "method");
-     *
      */
     function getOwnMetadata(
       metadataKey: any,
@@ -1286,7 +1259,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.getMetadataKeys(Example.prototype, "method");
-     *
      */
     function getMetadataKeys(
       target: any,
@@ -1339,7 +1311,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.getOwnMetadataKeys(Example.prototype, "method");
-     *
      */
     function getOwnMetadataKeys(
       target: any,
@@ -1394,7 +1365,6 @@ namespace Reflect {
      *
      *     // method (on prototype)
      *     result = Reflect.deleteMetadata("custom:annotation", Example.prototype, "method");
-     *
      */
     function deleteMetadata(
       metadataKey: any,
@@ -2002,7 +1972,7 @@ namespace Reflect {
         }
         private _find(key: K, insert?: boolean): number {
           if (this._cacheKey !== key) {
-            this._cacheIndex = this._keys.indexOf((this._cacheKey = key));
+            this._cacheIndex = this._keys.indexOf(this._cacheKey = key);
           }
           if (this._cacheIndex < 0 && insert) {
             this._cacheIndex = this._keys.length;

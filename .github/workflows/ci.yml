@@ -3,12 +3,24 @@ name: ci
 on: [push, pull_request]
 
 jobs:
-  build:
+  format:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        deno: ["v2.7.11"]
-    name: Deno ${{ matrix.deno }}
+    name: Format
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.7.11
+      - name: Check format
+        run: |
+          deno fmt --check
+
+  test:
+    runs-on: ubuntu-latest
+    name: Test
+    needs: format
 
     services:
       mysql:
@@ -18,17 +30,14 @@ jobs:
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: "true"
           MYSQL_ROOT_PASSWORD: ""
-        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=3 
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=2s --health-retries=3
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Setup Deno
-        uses: denolib/setup-deno@v2
+        uses: denoland/setup-deno@v2
         with:
-          deno-version: ${{ matrix.deno }}
-      - name: Check format
-        run: |
-          deno fmt --check
+          deno-version: v2.7.11
       - name: Test
         run: |
-          deno test -c tsconfig.json --allow-net --allow-env --allow-import=deno.land,denopkg.com
+          deno test --frozen --lock=deno.lock -c tsconfig.json --allow-net --allow-env --allow-import=deno.land,denopkg.com

@@ -1,11 +1,4 @@
-export {
-  Client,
-  Join,
-  Order,
-  Query,
-  replaceParams,
-  Where,
-} from "./deps.ts";
+export { Client, Join, Order, Query, replaceParams, Where } from "./deps.ts";
 export type { ClientConfig } from "./deps.ts";
 export { dso } from "./src/dso.ts";
 export * from "./src/field.ts";

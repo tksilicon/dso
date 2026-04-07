@@ -1,10 +1,10 @@
 import { assert, assertEquals, assertThrowsAsync } from "../deps.ts";
 import {
   BaseModel,
+  CharsetType,
   dso,
   Field,
   FieldType,
-  CharsetType,
   Join,
   Model,
   Query,

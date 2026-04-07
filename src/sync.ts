@@ -1,6 +1,6 @@
 import { assert, Client } from "../deps.ts";
 import { dso } from "../mod.ts";
-import { FieldType, Defaults } from "./field.ts";
+import { Defaults, FieldType } from "./field.ts";
 import { BaseModel } from "./model.ts";
 import { columnIndexesList, Index } from "./index.ts";
 import { charsetList } from "./charset.ts";
@@ -88,7 +88,6 @@ export async function sync(client: Client, model: BaseModel, force: boolean) {
     ")",
     `ENGINE=InnoDB DEFAULT CHARSET=${charsetList[model.charset]};`,
   ].join(" ");
-  console.log(sql);
 
   dso.showQueryLog && console.log(`\n[ DSO:SYNC ]\nSQL:\t ${sql}\n`);
   const result = await client.execute(sql);

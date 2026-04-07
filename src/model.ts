@@ -90,7 +90,8 @@ export class BaseModel {
 
   /** get defined index list */
   get indexes(): Index[] {
-    return (metadataReflect.getMetadata("model:indexes", this) as Index[]) || [];
+    return (metadataReflect.getMetadata("model:indexes", this) as Index[]) ||
+      [];
   }
 
   /** return a new Query instance with table name */
